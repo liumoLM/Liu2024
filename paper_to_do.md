@@ -373,10 +373,15 @@ http://8.138.15.71/
   `Other::HMF004200A`). It is also missing from the 476-type spectra and
   from `all.indel.with.annotation.txt.gz`, but is in Degasperi et al.'s SBS
   exposures (checked 2026-11-30). No earlier email to Mo about it was
-  found. Waiting (2026-11-30): Steve emailed Mo asking whether it was left
-  out on purpose, and suggested dropping it from `sample_info.tsv`. The
-  tumor counts in `ms.qmd` are not affected, since they come from the
-  tumors with spectra and assignments.
+  found. On 2026-11-30 Steve emailed Mo asking whether it was left out on
+  purpose, and suggested dropping it from `sample_info.tsv`. Answered
+  (2026-12-01): it was dropped by a bug in the old processing code, which
+  dropped tumors with no tandem base substitutions (TBS). Done
+  (2026-12-01): dropped from `unified_indels_data/sample_info.tsv` and
+  noted in the data repo README. `build_cancer_types.R` reproduces the
+  file, and Table S16 is unchanged. The tumor counts in `ms.qmd` are
+  not affected, since they come from the tumors with spectra and
+  assignments.
 - Review Mini's methods.
 - MSI status stated consistently (from `QUESTIONS_FOR_MO.md`, 2026-10-15).
   Following the decision to use only MSIseq: done (2026-10-30), `MSI_status`
