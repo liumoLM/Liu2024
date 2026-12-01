@@ -35,14 +35,17 @@ http://8.138.15.71/
     1.01 and 1.02, FDR 0.79 and 0.74). Exposure rises modestly (1.07 and
     1.06 fold per decade, FDR 6e-4 and 1e-3). The numbers in
     `age-and-sex-model.md` (1% presence threshold) are superseded.
-  - To check: ID_N exposure in endometrial carcinoma rises 3.81-fold per
-    decade (95% CI 3.05 to 4.78, p = 2e-31, 28 tumors), most of ID_N's age
-    x cancer type interaction (FDR 1e-6), while InsDel_N_beta in the same
-    tumors is 1.05 (p = 0.65). The age models do not adjust for MSI-H, and
-    endometrial carcinomas are often MSI-H. Compare MSI-H and MSS
-    endometrial tumors, and find why the 83-type and 89-type signatures
-    differ (`build_fig_s6/age.glm.by.cancer.type.txt`).
-  - Write the legends of Tables S14 and S15.
+  - Done (2026-12-01): ID_N exposure in endometrial carcinoma rose
+    3.81-fold per decade because of two MSI-H tumors (ages 69 and 80,
+    about 200,000 ID_N indels each). In the 89-type assignment they have
+    InsDel_N_alpha, not InsDel_N_beta, which is why InsDel_N_beta gave
+    1.05. MSI-H tumors are now left out of the age models (1.04 for ID_N).
+    Methods and results in `ms.qmd` updated (yellow, blue note). C_ID1 no
+    longer decreases with age in glioblastoma or colorectal cancer.
+    Table S15 and Figure S6B rebuilt, with MSI-H tumors also left out of
+    the Spearman correlations (lost one uncited dot, C_ID2 in stomach).
+  - Done (2026-12-01): legends of Tables S14 and S15 (see the freeze panes
+    item under Other).
 
 ### II. Clean up the topography code and documentation
 
@@ -245,6 +248,15 @@ http://8.138.15.71/
   headers, and the row headers where needed, stay visible (added
   2026-11-19). Do it in the build scripts in the code repo (for example
   `openxlsx::freezePane()`), so the frozen panes survive rebuilds.
+  Done (2026-12-01): every .xlsx table has frozen headers (S1, S9 and S10
+  already did), and every one has a legend, in a Legend sheet with column
+  descriptions (S2 to S8, S12 to S16) or in its first row (S1, S10). The
+  helpers are in `sup_table_helpers.R` in the code repo. `ms.qmd` has a
+  new section "Supplementary table legends" (yellow) that reads each
+  legend from the table file. Still to do: Steve reviews the legends.
+  S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
+  is not recorded. The "Example n" column of Table S1 (number of the
+  example within its 476-type and 89-type pair) is not described.
 - (Items 1 to 3 done 2026-11-07. Continue with item 4 on 2026-11-08.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette

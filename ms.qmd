@@ -784,7 +784,8 @@ age-association part earlier.
 
 To characterize the "clock-like" behavior of these signatures, we
 [modeled each signature's exposure as a function of patient age at
-diagnosis, with cancer type as a covariate (Methods). Across all cancer
+diagnosis, with cancer type as a covariate, leaving out MSI-H tumors
+(Methods). Across all cancer
 types, the exposures of C_ID1 and InsDel1a increased by
 `r ms_num$age_glm$pct_pair("C_ID1", "InsDel1a")`% per decade of age and
 those of C_ID5 and InsDel5a by
@@ -796,9 +797,7 @@ differed between cancer types (FDR \< 0.05). The clearest case was C_ID1
 (FDR `r ms_num$age_glm$fdr_interaction("C_ID1")`), whose exposure
 increased with age in prostate cancer
 (`r ms_num$age_glm$fold_in("C_ID1", "Prostate")`) and breast cancer
-(`r ms_num$age_glm$fold_in("C_ID1", "Breast")`), but decreased in
-glioblastoma (`r ms_num$age_glm$fold_in("C_ID1", "Glioblastoma")`) and
-colorectal cancer (`r ms_num$age_glm$fold_in("C_ID1", "Colorectal")`).
+(`r ms_num$age_glm$fold_in("C_ID1", "Breast")`).
 C_ID5 increased with age in prostate cancer
 (`r ms_num$age_glm$fold_in("C_ID5", "Prostate")`), liver cancer
 (`r ms_num$age_glm$fold_in("C_ID5", "Liver")`), and clear cell renal cell
@@ -818,6 +817,22 @@ with age only in medulloblastoma.]{.yellow} [Medulloblastoma had
 from patients younger than 18, so its correlations may reflect
 differences between pediatric and adult medulloblastomas rather than the
 accumulation of mutations with age.]{.yellow}
+
+[Changed 2026-12-01: MSI-H tumors are left out of the age models
+(build_fig_s6/build_fig_s6_stats.R). Two MSI-H endometrial carcinomas
+with about 200,000 ID_N indels each had given ID_N a 3.8-fold rise per
+decade in endometrial carcinoma (1.04-fold without them). With MSI-H
+tumors left out, C_ID1 no longer decreases with age in glioblastoma (0.48
+before, now 1.20, p = 0.054) or colorectal cancer (0.86 before, now 1.06,
+p = 0.14), so that part of the sentence was dropped. The increases per
+decade of C_ID1 and InsDel1a rose from 5–6% to 11–13%. Signatures with
+an age x cancer type interaction (FDR \< 0.05): 24 of 46 tested (23 of
+51 before). ID_J and InsDel_J, found mainly in MSI-H tumors, are no
+longer tested. MSI-H tumors are also left out of the Spearman
+correlations (Figure S6B and the first sheet of Table S15). This removed
+one dot of Figure S6B, C_ID2 in stomach cancer (ρ 0.63, FDR 0.03 with
+the 7 MSI-H stomach tumors, 0.22 and 0.77 without), which the text does
+not cite.]{.blue}
 
 [Rewritten 2026-11-23 for Steve's review (highlighted), from
 build_fig_s6/correlation.between.age.and.signature.activity.txt with the
@@ -1386,7 +1401,10 @@ indels as a covariate, tested whether older patients were more likely to
 have the signature. These models were fit when at least 30 tumors had the
 signature. Figure S6B shows, as a descriptive view, the Spearman
 correlation between exposure and age among the tumors of each cancer type
-in which the signature was present.]{.yellow}
+in which the signature was present. MSI-H tumors were left out of all
+age analyses, because their indels come mostly from mismatch repair
+deficiency, and a few hypermutated MSI-H tumors could otherwise dominate
+the age effect in a cancer type.]{.yellow}
 
 ## MSI/MSS status and high/low TMB status
 
@@ -1719,3 +1737,58 @@ contexts of the 2-base deletions in InsDel_F are on the whole
 different from the contexts of 2-base deletions in InsDel4. In the
 lower two sections (DEL:MH:2:1, 2-base deletions with 1 base of
 microhomology), the microhomologous bases (T:A) are shaded orange.
+
+# Supplementary table legends
+
+[Added 2026-12-01. Each legend is read from the table file in
+sup_tables/ (its Legend sheet, or its first row), so the legend here and
+the one in the table cannot differ. The Legend sheets also describe the
+columns whose names are not self-explanatory. Table S11 is a .tsv file, so
+its legend is written here.]{.blue}
+
+```{r}
+#| label: sup-table-legends
+#| echo: false
+#| results: asis
+sup_legend <- function(file, sheet = "Legend", row = 1) {
+  x <- openxlsx::read.xlsx(here::here("sup_tables", file), sheet = sheet,
+                           rows = row, colNames = FALSE)
+  x[1, 1]
+}
+s9 <- openxlsx::read.xlsx(here::here("sup_tables", "sup_table_s9_pol_proofreading.xlsx"),
+                          sheet = "Legend")
+s11 <- read.delim(here::here("sup_tables", "sup_table_s11_83_89_signature_assignment.tsv"),
+                  check.names = FALSE, nrows = 50)
+legends <- c(
+  sup_legend("sup_table_s1_476_89_83_type_categories.xlsx", sheet = 1),
+  sup_legend("sup_table_s2_msighdp_83_type_signatures.xlsx"),
+  sup_legend("sup_table_s3_sigprofiler_83_type_signatures.xlsx"),
+  sup_legend("sup_table_s4_msighdp_89_type_signatures.xlsx"),
+  sup_legend("sup_table_s5_sigprofiler_89_type_signatures.xlsx"),
+  sup_legend("sup_table_s6_msighdp_476_type_signatures.xlsx"),
+  sup_legend("sup_table_s7_sigprofiler_476_type_signatures.xlsx"),
+  sup_legend("sup_table_s8_cosine_msighdp_vs_sigprofiler.xlsx"),
+  paste("Supplementary", s9$Text[s9$Item == "Title"]),
+  paste("Supplementary", sup_legend("sup_table_s10_insdel_N_burden.xlsx", sheet = 1)),
+  sprintf(paste(
+    "Supplementary Table S11. Signature assignments: the number of indels",
+    "attributed to each of the %d 89-type signatures (rows, labeled with",
+    "the corresponding 83-type signature, for example C_ID1/InsDel1a) in",
+    "each of the %s tumors (columns). Each tumor's 83-type and 89-type",
+    "spectra were fit together, as one 172-type spectrum, so the exposures",
+    "count each indel twice, and a column sums to about twice the tumor's",
+    "number of indels. The exposures are as assigned, without the 5%%",
+    "presence threshold used in the analyses."),
+    nrow(s11), format(ncol(s11) - 1, big.mark = ",")),
+  sup_legend("sup_table_s12_topography_asymmetry.xlsx"),
+  sup_legend("sup_table_s13_replication_timing_83.xlsx"),
+  sup_legend("sup_table_s14_sex_bias.xlsx"),
+  sup_legend("sup_table_s15_age_correlation.xlsx"),
+  sup_legend("sup_table_s16_sample_metadata.xlsx", sheet = "legend")
+)
+## "Table S9." and "Table S10," become "Supplementary Table S9." etc.
+legends <- sub("^Supplementary Supplementary ", "Supplementary ", legends)
+## The Table S16 legend sheet refers to the column descriptions below it.
+legends <- sub(" The columns are described below\\.$", "", legends)
+cat(paste0("[", legends, "]{.yellow}", collapse = "\n\n"), "\n")
+```
