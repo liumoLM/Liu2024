@@ -7,46 +7,42 @@
 http://8.138.15.71/
 
 
-# To do (updated 2026-11-19)
+# To do (updated 2026-11-30)
 
 ## Open: Steve
 
 ### I. Age and sex analyses
 
 - Age and sex analyses (Tables S14 and S15, Figure S6). Steve takes point
-  (decided 2026-11-05). Merged from the earlier "Open: Steve" item on the
-  models and the "Open: Steve with Mo" decisions.
-  - Dig into the age and sex models in detail (the doc "Age and sex models
-    for Tables S15 and S16" (old numbers, now Tables S14 and S15),
-    https://claude.ai/artifact/X8iSQz1TiCAw89HgKkwHdM, exported as
-    `age-and-sex-model.md`).
-  - Decide whether to use the joint models (age, sex, cohort, MSI-H, cancer
-    type, `build_fig_s6/age_sex_glm_prototype.R`) for Table S15, or keep
-    the age + cancer type models now in `build_fig_s6_stats.R`.
-  - Decide whether to replace the Table S14 Fisher tests with per-type
-    Firth logistic models adjusted for age, cohort and MSI-H
-    (`build_fig_s6/sex_glm_prototype.R`). The S14 associations at q < 0.2
-    all hold after adjustment.
-  - Decide what to do with sex and age associations in CNS, lymphoid and
-    bone/soft tissue, which mix subtypes that differ in age, sex and
-    signature frequency (drop them, adjust for subtype where known, or
-    report with a caveat).
-  - Decide whether to follow up ID_N and InsDel_N_beta or leave them out of
-    the text. In the joint models, their exposure rises with age (1.08 and
-    1.07 fold per decade, FDR 2e-5 and 5e-5), and the exposure effect
-    survives adjustment for MSI-H. But their presence falls with age (odds
-    ratio 0.90 and 0.89 per decade, FDR 6e-3 and 4e-3). So older tumors are
-    less likely to have them, but have more of them when they do. In the
-    age + cancer type model, ID_N also has a strong age x cancer type
-    interaction (p = 3e-19), so its age effect differs between cancer
-    types. A follow-up would estimate the age effect per cancer type from
-    the interaction model before any claim in the text. These numbers are
-    from `age-and-sex-model.md`, which used a 1% presence threshold, not
-    the 5% rule adopted on 2026-10-31, so recheck them.
-  - Write the methods paragraph and the Table S14 and S15 legends once the
-    analysis is settled.
-  - Review and rewrite the subsection "Demographic Associations with Sex
-    and Age" in `ms.qmd` to match.
+  (decided 2026-11-05). Done (2026-11-23):
+  - Sex (Table S14, Figure S6A): Firth logistic regression of presence on
+    sex in each cancer type, adjusted for age, cohort and MSI-H
+    (`firth_sex()` in `build_fig_s6/build_fig_s6_stats.R`). Fisher's exact
+    tests are kept as extra columns.
+  - Age (Table S15): the exposure GLM with cancer type intercepts, and the
+    age x cancer type interaction test, with per-type age effects
+    (`age.glm.by.cancer.type.txt`, third sheet of Table S15).
+  - CNS, lymphoid and bone/soft tissue: analyzed by subtype
+    (`Cancer_Subtype`, `--subtypes 45`), not as mixed groups.
+  - Methods subsection "Associations with sex and age" in `ms.qmd`, sex
+    and age results, Figure S6 legends, and the medulloblastoma caveat.
+  Still open:
+  - Steve reviews the yellow text of "Demographic Associations with Sex
+    and Age" and of the methods subsection.
+  - ID_N and InsDel_N_beta: decided (2026-11-30) to leave them out of the
+    text. With the current Table S15 (5% presence rule, reviewed cancer
+    types), their presence no longer falls with age (odds ratio per decade
+    1.01 and 1.02, FDR 0.79 and 0.74). Exposure rises modestly (1.07 and
+    1.06 fold per decade, FDR 6e-4 and 1e-3). The numbers in
+    `age-and-sex-model.md` (1% presence threshold) are superseded.
+  - To check: ID_N exposure in endometrial carcinoma rises 3.81-fold per
+    decade (95% CI 3.05 to 4.78, p = 2e-31, 28 tumors), most of ID_N's age
+    x cancer type interaction (FDR 1e-6), while InsDel_N_beta in the same
+    tumors is 1.05 (p = 0.65). The age models do not adjust for MSI-H, and
+    endometrial carcinomas are often MSI-H. Compare MSI-H and MSS
+    endometrial tumors, and find why the 83-type and 89-type signatures
+    differ (`build_fig_s6/age.glm.by.cancer.type.txt`).
+  - Write the legends of Tables S14 and S15.
 
 ### II. Clean up the topography code and documentation
 
@@ -54,16 +50,18 @@ http://8.138.15.71/
   remove it (added 2026-11-19). Done (2026-11-23): the TSVs have the
   streamed route, and the cancer types are in their own TSVs. The viewer
   was dropped, because no layout made the graph readable.
-- Review the STAR Methods for the topography analysis.
+- Review the STAR Methods for the topography analysis. Partly done
+  (2026-11-24): the methods match the code, and the strand methods and
+  blue notes were updated. Still to do: check the topography results text
+  and the remaining blue history notes.
 - Strand of microhomology deletions (added 2026-11-27). Mini's
   `single.indel.aggregate.strand.added.matrix.txt` made every real
   microhomology deletion Q (left out of the transcription-strand and
   replication-strand tests), but the simulated file gave most of those
   with only C/T or only G/A deleted a strand. Since 2026-11-24 the code
   repo uses one rule for both, with microhomology deletions included
-  (9a2ddb2). No class in Figure 5 changed. Waiting: Steve emailed Mini
-  asking whether there was a reason to leave them out and whether she
-  has concerns about including them.
+  (9a2ddb2). No class in Figure 5 changed. Done (2026-11-30): Steve
+  emailed Mini, and she is fine with including them.
 - Per-indel signature probabilities (added 2026-11-06). The ID83 topography
   analysis starts from Mo's `all.indel.ID83.partial.credit.1026.txt.gz`,
   but no script in the code repo makes it, and the methods only say that
@@ -123,7 +121,8 @@ http://8.138.15.71/
      `run_MSIseq_overlap_6975.R`. No record says how it was made.
   2. Mo computed partial exposures, exposure(t, s) × profile(s, c), not
      normalized across signatures, and Mini's `normalize.sh` normalized
-     them. To do: write the methods sentences from this.
+     them. Done (2026-11-23): methods sentence with the formula (yellow) in
+     "Detecting strand asymmetries across cancer types".
   3. From the 83-type class, exposures and profiles (not summed from 89).
   4.1 All 6,975 VCFs. 4.2 Default seed. 4.3 ICAMS. The columns of
      `all_simulated_with_annotation.txt` confirm it: `matGenClass` and
@@ -136,8 +135,11 @@ http://8.138.15.71/
      ask Mo for the script that annotated the simulated VCFs with ICAMS
      into `*.annotated.txt.gz`, and for the step that concatenated them
      into `all_simulated_with_annotation.txt`.
-  5. Mini made it. Mini sent `add_strand_bias.R` on 2026-11-07. To do: ask
-     Mini which file was its input, and add the script to the code repo.
+  5. Mini made it. Mini sent `add_strand_bias.R` on 2026-11-07. No longer
+     needed (2026-11-24): the code repo computes the strand of real and
+     simulated indels itself (`streaming/real_bed.awk` and
+     `streaming/sim_router.awk`), so the strand reference is no longer
+     read in the streamed route.
   Both new scripts and their inputs are in `data_flow/` as `ext:` nodes
   (2026-11-08).
 
@@ -379,6 +381,9 @@ http://8.138.15.71/
 - Check the Figure S1 legend, then review all supplementary figure legends.
 - Confirm that C_ID10 and ID_B, now enriched in genic regions after the
   topography rerun, are of unknown etiology (blue note in `ms.qmd`).
+  Obsolete (2026-11-30): with the reviewed cancer types and the computed
+  strand, neither is Genic in Figure 5C. The genic signatures are C_ID8,
+  ID_E, ID_F and ID_L.
 - Add the STAR Methods "Resource availability" section (lead contact,
   materials availability, data and code availability), listing the code
   repo, the data repo, and the browser DOI.
