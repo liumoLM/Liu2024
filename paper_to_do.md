@@ -134,7 +134,9 @@ http://8.138.15.71/
      `append_bothstrand.R`), and writes nothing. 4.4 Not answered. To do:
      ask Mo for the script that annotated the simulated VCFs with ICAMS
      into `*.annotated.txt.gz`, and for the step that concatenated them
-     into `all_simulated_with_annotation.txt`.
+     into `all_simulated_with_annotation.txt`. Waiting (2026-11-30): Steve
+     emailed Mo asking for both, including how the `sample.simu` column
+     was added.
   5. Mini made it. Mini sent `add_strand_bias.R` on 2026-11-07. No longer
      needed (2026-11-24): the code repo computes the strand of real and
      simulated indels itself (`streaming/real_bed.awk` and
