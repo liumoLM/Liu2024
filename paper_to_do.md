@@ -7,7 +7,7 @@
 http://8.138.15.71/
 
 
-# To do (updated 2026-11-30)
+# To do (updated 2026-12-01)
 
 ## Open: Steve
 
@@ -50,10 +50,19 @@ http://8.138.15.71/
   remove it (added 2026-11-19). Done (2026-11-23): the TSVs have the
   streamed route, and the cancer types are in their own TSVs. The viewer
   was dropped, because no layout made the graph readable.
+- Get the original simulated VCFs from Mo and rerun the topography
+  analysis (added 2026-12-01). Ask Mo for the SigProfilerSimulator output
+  VCFs (all 6,975 tumors, default seed), then annotate them and rerun the
+  topography analysis in the code repo, from the simulated VCFs through
+  the streamed route, r.05, r.06 and r.09, and the figure and table
+  scripts (Figures 5, S3 and S4, Tables S12 to S14). This replaces the
+  ICAMS annotation step that Mo asked Mini for. Steve emailed Mo asking
+  for the simulated VCFs (2026-12-01). Waiting for his reply.
 - Review the STAR Methods for the topography analysis. Partly done
   (2026-11-24): the methods match the code, and the strand methods and
-  blue notes were updated. Still to do: check the topography results text
-  and the remaining blue history notes.
+  blue notes were updated. Still to do, after the topography rerun (see
+  the item above): check the topography results text and the remaining
+  blue history notes.
 - Strand of microhomology deletions (added 2026-11-27). Mini's
   `single.indel.aggregate.strand.added.matrix.txt` made every real
   microhomology deletion Q (left out of the transcription-strand and
@@ -134,9 +143,21 @@ http://8.138.15.71/
      `append_bothstrand.R`), and writes nothing. 4.4 Not answered. To do:
      ask Mo for the script that annotated the simulated VCFs with ICAMS
      into `*.annotated.txt.gz`, and for the step that concatenated them
-     into `all_simulated_with_annotation.txt`. Waiting (2026-11-30): Steve
-     emailed Mo asking for both, including how the `sample.simu` column
-     was added.
+     into `all_simulated_with_annotation.txt`. On 2026-11-30 Steve emailed
+     Mo asking for both, including how the `sample.simu` column was added.
+     Answered (2026-12-01): Mini made the file. Done: her concatenation
+     script is `ID83_topography_analysis_code/01_cat_all_simulated_files.sh`
+     (it adds `sample.simu`, the file name: tumor and simulation run). Mo
+     sent an example simulated VCF (SigProfilerSimulator adds the columns
+     `Simulations`, `Genome`, `matGenClass` and `Strand`). Its `Strand`
+     already disagrees with the inserted-base rule for 37 of its 357
+     insertions, so that disagreement comes from SigProfilerSimulator.
+     No longer needed (2026-12-01): Mo had asked Mini for the ICAMS
+     annotation step, but the topography analysis will be rerun from the
+     original simulated VCFs (see "Get the original simulated VCFs from Mo
+     and rerun the topography analysis" below), so the old annotated files
+     are not needed. If the concatenation script is still in the code repo
+     at release, remove the Hartwig internal ID on its line 30.
   5. Mini made it. Mini sent `add_strand_bias.R` on 2026-11-07. No longer
      needed (2026-11-24): the code repo computes the strand of real and
      simulated indels itself (`streaming/real_bed.awk` and
