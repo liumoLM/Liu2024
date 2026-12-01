@@ -86,4 +86,10 @@ tables were removed, because they no longer come from it. Also added:
 `cancer_subtypes.R` with the scripts that source it. The making of the
 cancer types (`build_cancer_types.R`) is in the two cancer type TSVs.
 
+On 2026-12-01 the original route of the topography analysis (`r.01` to
+`r.04`, `add_partial_credit.R` and `generate_partialcredit_match_file.R`)
+was removed, as in the code repo, with the files only it wrote or read.
+The ICAMS annotation node and the concatenation node were replaced by the
+code repo's `annotate_simulated_vcf.R` and `01_cat_all_simulated_files.sh`.
+
 When a script changes what it reads or writes, edit the TSVs.
