@@ -319,30 +319,6 @@ http://8.138.15.71/
   InsDel16, InsDel_A_alpha. After fixing, re-render the vignette pages and
   send them to Xueming.
 
-- Wait for Xueming's reply to the emails of 2026-11-06
-  (`message_to_xueming_pseudonyms_2026-10-31.md`, deleted 2026-11-06, in
-  the git history before that date, and the follow-up saying to take
-  `connection_table.tsv` from the data repo). He was asked to:
-  - make `XmWU123/indelsig` private,
-  - copy in the new files and check for Hartwig internal IDs,
-  - make the history-free public repo `XmWU123/indelsig-browser` and serve
-    indelsig.net from it,
-  - make a new version of the Zenodo record (concept DOI
-    10.5281/zenodo.20092288) from it.
-
-  He was also asked to have Zenodo support remove the files of v1.0.0
-  (10.5281/zenodo.20092289). Decided 2026-11-19: old Zenodo versions need
-  not be deleted, so do not check that step. When he replies, check the
-  other steps.
-
-  Checked 2026-11-19: `XmWU123/indelsig` is private, and
-  https://github.com/XmWU123/indelsig-browser is public (8 commits, last
-  pushed 2026-11-11, no forks). On 2026-11-19 Steve emailed Xueming again
-  to replace the Hartwig internal IDs with HMF IDs on the site. When he
-  replies, search the site and `XmWU123/indelsig-browser` (including its 8
-  commits) for Hartwig internal IDs, and check that indelsig.net is served
-  from it.
-
 - Data repo (`indelsig/unified_indels_data`, private, no forks, no
   releases, not on Zenodo, checked 2026-11-05): replace the Hartwig internal
   IDs with HMF IDs, then make a new version of the repo from a
@@ -555,37 +531,7 @@ http://8.138.15.71/
 
 ## Open: Xueming
 
-- Hartwig internal IDs on indelsig.net (2026-10-31): Hartwig's publication policy
-  does not allow Hartwig internal IDs in publications. Since 2026-11-05 the
-  vignette (`vignette/vhelpers.R`, `read_finalized()`) replaces them with
-  HMF IDs when rendering (code repo commit 68a51fb), using
-  `~/MEGA/important_mut_sig_data/hartwig_hmf_ids/hartwig_hmf_ids.tsv` (not
-  in any repo). Two tumors
-  have no HMF ID and keep their temporary pseudonyms (T0604 and T2166), but
-  neither is on the site. The temporary pseudonyms T0001 to
-  T4197 of 2026-10-31 are otherwise superseded. The vignette, its 45 single
-  pages, and the overview table were re-rendered on 2026-11-05 (all 695
-  plots regenerated). The bundle for the site is
-  `~/MEGA/important_mut_sig_data/hartwig_hmf_ids/for_xueming_2026-11-05/`
-  (259 MB, no Hartwig internal IDs). Xueming does not get the ID mapping. Xueming
-  gets all of it from the code repo (commit 9cd8859 onward:
-  `vignette/separate_pages/`, `vignette/prot_table_1.csv`, and
-  `vignette/connection_table.tsv` from `write_site_connection_table.R`),
-  except the 109 MB combined HTML, which needs a link. Since 2026-11-06 the
-  code repo no longer has `vignette/connection_table.tsv` or
-  `write_site_connection_table.R`. The data repo's `connection_table.tsv` is
-  the only copy, and it now holds the hand-chosen InsDel_J linking tumor
-  (HMF001880A) that the vignette used to set in code. To do: tell Xueming
-  (the message of 2026-11-05, already sent, points him to
-  `vignette/connection_table.tsv`) to copy `connection_table.tsv` from the
-  data repo instead (he has access to it). To do: push the code
-  repo, and send Xueming the message (draft, updated 2026-11-05:
-  `message_to_xueming_pseudonyms_2026-10-31.md`, deleted 2026-11-06, in
-  the git history), and ask Xueming to swap in
-  the files, to search the site for leftover Hartwig internal IDs, to create a new
-  version of the indel-signature-browser repository with the new
-  identifiers and no history, and to delete the old repository or make it
-  private. Also ask Xueming to check forks.
+(None open.)
 
 ## Do just before submission and before posting on bioRxiv
 
@@ -649,7 +595,11 @@ http://8.138.15.71/
 - Xueming: make the history-free public browser repo
   `XmWU123/indelsig-browser` from the final browser, or bring it up to the
   final version if he already made it after the emails of 2026-11-06, and
-  serve indelsig.net from it.
+  serve indelsig.net from it. Since 2026-11-24 the repo is temporarily
+  private. It was public from about 2026-11-11 with 8 commits made before
+  the HMF ID fix of 2026-11-24, so its history may hold Hartwig internal
+  IDs in the old plots. Remake it with no history before making it public
+  again, and check it for Hartwig internal IDs and forks.
 
 - Xueming: once the browser is final, tag a new GitHub release (for
   example V1.1.0), so that Zenodo archives the current app under the same
@@ -658,6 +608,18 @@ http://8.138.15.71/
 
 ## Done
 
+- 2026-12-01: closed. Hartwig internal IDs on indelsig.net, and the
+  emails to Xueming of 2026-11-06 and 2026-11-07. Xueming updated the site
+  and GitHub from the new files and made a new Zenodo version
+  (2026-11-12), and Mo added the GitHub link to the home page
+  (2026-11-18). After Steve's email of 2026-11-19, Xueming replaced the
+  Hartwig internal IDs in the sample decomposition plots of every
+  signature with HMF IDs and made `XmWU123/indelsig-browser` temporarily
+  private (2026-11-24). Checked 2026-12-01: `XmWU123/indelsig` is private
+  with no forks, GitHub code search finds no CPCT, DRUP or WIDE IDs in it,
+  and Steve's spot check of indelsig.net found only HMF IDs. Still to send
+  Xueming: the vignette text corrections (per-signature notes, items 4 to
+  14), for one more release that also links the Zenodo concept DOI.
 - 2026-10-31: one presence threshold. A signature is active in a tumor if
   it accounts for at least 5% of the tumor's indels, in Figures 4A, S1, and
   S6 and Tables S14 and S15. `build_fig_s6/build_fig_s6_stats.R` changed
