@@ -58,6 +58,17 @@ http://8.138.15.71/
   scripts (Figures 5, S3 and S4, Tables S12 to S14). This replaces the
   ICAMS annotation step that Mo asked Mini for. Steve emailed Mo asking
   for the simulated VCFs (2026-12-01). Waiting for his reply.
+  Why the rerun is needed (traced 2026-12-01): about 4.6 million simulated
+  G deletions are missing from the simulated topography data.
+  SigProfilerSimulator writes 1-bp deletions in repeats at the right end
+  of the run (right-justified). `indel_classifier89()` in
+  indelsig.tools.lib classifies only left-justified indels correctly, so
+  when the simulated indels were classified without left-aligning them
+  first, G deletions in G runs got no class and silently dropped out of
+  its output. For the rerun, left-align the simulated indels before
+  classifying them, using mSigSpectra
+  (`R/justify_indels_in_id_vcf_with_contexts.R`), not ICAMS, which is
+  being retired.
 - Review the STAR Methods for the topography analysis. Partly done
   (2026-11-24): the methods match the code, and the strand methods and
   blue notes were updated. Still to do, after the topography rerun (see
