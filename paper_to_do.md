@@ -368,8 +368,13 @@ http://8.138.15.71/
   spectra. In the data repo it is only in `sample_info.tsv` (since the first
   commit), and it is not in the partial-credit files. In the code repo it
   was in Mo's earlier `build_fig_s1/all.meta.txt` (as
-  `Other::HMF004200A`). Waiting (2026-10-31): Steve asked Mo why it has
-  no spectrum.
+  `Other::HMF004200A`). It is also missing from the 476-type spectra and
+  from `all.indel.with.annotation.txt.gz`, but is in Degasperi et al.'s SBS
+  exposures (checked 2026-11-30). No earlier email to Mo about it was
+  found. Waiting (2026-11-30): Steve emailed Mo asking whether it was left
+  out on purpose, and suggested dropping it from `sample_info.tsv`. The
+  tumor counts in `ms.qmd` are not affected, since they come from the
+  tumors with spectra and assignments.
 - Review Mini's methods.
 - MSI status stated consistently (from `QUESTIONS_FOR_MO.md`, 2026-10-15).
   Following the decision to use only MSIseq: done (2026-10-30), `MSI_status`
