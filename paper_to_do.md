@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 13 done. Continue with item 14.)
+- (Items 1 to 14 done 2026-12-01. Next: re-render the vignette pages and send them to Xueming.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -367,6 +367,10 @@ http://8.138.15.71/
   14. `InsDel15.md`: the InsDel15 signature is not exactly that tumor's
       current spectrum (largest per-type difference 1.1%, cosine 0.99998).
       InsDel16 is exact. Minor.
+      DONE 2026-12-01: InsDel15 is the sum of the spectra of two TCGA whole
+      exomes (WES::TCGA-EW-A2FV... and WES::TCGA-D8-A27V...), converted to
+      proportions (exact in 89-type, cosine 0.99994 in 476-type). The finding
+      above compared it with only one of them. Note rewritten in the data repo.
 
   Hold up: C_ID3 (right direction, small differences), ID_C, ID_J (94 of the
   98 MSI-H tumors with ID_J also have C_ID7), ID_N (0.53 × C_ID1 + 0.59 ×
