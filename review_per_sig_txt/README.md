@@ -19,3 +19,4 @@ functions in `~/github/Liu2026_code_and_data` and writes `sigs.rds`
   InsDel16 exemplar spectra, and co-occurrence with MSI-H in the assignments.
 - `5_raw_runs_id_n.R`: whether ID_N, InsDel_N_alpha, and InsDel_N_beta appear
   in the raw SigProfiler and mSigHdp runs.
+- `6_id_d_checks.R`: ID_D vs InsDel_D, the single-T content of tumors dominated by InsDel_D, and single-T tract lengths in InsDel_D, InsDel1a to 1c, and InsDel2a.

@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 5 done. Continue with item 6.)
+- (Items 1 to 6 done. Continue with item 7.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -301,6 +301,14 @@ http://8.138.15.71/
      from tracts of 8 or more Ts (8.4% vs 1.2%).
   6. `ID_D.md`: "75%" is wrong. INS:T:1:5+ is 62% of collapsed InsDel_D. It
      reaches 78% only with the 15% T deletions added.
+     DONE 2026-12-01: rewritten in the data repo. ID_D is InsDel_D without
+     its single-T indels (83% of mapped InsDel_D, 10% of ID_D; cosine 0.16,
+     0.99 with single-T indels set to zero). The 67 tumors with >= 80% of
+     indels assigned to InsDel_D have a median 66% single-T indels and
+     resemble mapped InsDel_D (median cosine 0.98), not ID_D (0.12). Likely
+     the 83-type extraction gave these single-T indels to C_ID1. The 83-
+     and 89-type assignments are tied (ID_D = InsDel_D in every tumor), so
+     they cannot test this. Script: review_per_sig_txt/6_id_d_checks.R.
   7. `InsDel_N_alpha.md` and `InsDel_N_beta.md`: alpha's deletion mode is 7
      T's (13.1%, then 6 T's 12.1%), not 5 (10.3%). Beta's insertion mode is
      8 (9.1%), not "~7" (7.8%).
