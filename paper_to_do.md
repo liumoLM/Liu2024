@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 4 done. Continue with item 5.)
+- (Items 1 to 5 done. Continue with item 6.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -295,6 +295,10 @@ http://8.138.15.71/
      InsDel_D are MSI-H vs 47 of 3,795 for InsDel1a; insertions of 2 or more
      bases 16% vs 5.7%). InsDel1a.md's microhomology reason does not (0.5% vs
      0.3%).
+     DONE 2026-12-01: both rewritten in the data repo with the same text.
+     The 16% vs 5.7% above counted single-C insertions. Insertions of 2 or
+     more bases are 9.6% vs 3.1% (89-type). Also cites single-T deletions
+     from tracts of 8 or more Ts (8.4% vs 1.2%).
   6. `ID_D.md`: "75%" is wrong. INS:T:1:5+ is 62% of collapsed InsDel_D. It
      reaches 78% only with the 15% T deletions added.
   7. `InsDel_N_alpha.md` and `InsDel_N_beta.md`: alpha's deletion mode is 7
