@@ -60,7 +60,8 @@ http://8.138.15.71/
   the streamed route, r.05, r.06 and r.09, and the figure and table
   scripts (Figures 5, S3 and S4, Tables S12 to S14). This replaces the
   ICAMS annotation step that Mo asked Mini for. Steve emailed Mo asking
-  for the simulated VCFs (2026-12-01). Waiting for his reply.
+  for the simulated VCFs (2026-12-01). Blocked until Mo sends them (see
+  "Open: Mo (and Mini)").
   Why the rerun is needed (traced 2026-12-01): about 4.6 million simulated
   G deletions are missing from the simulated topography data.
   SigProfilerSimulator writes 1-bp deletions in repeats at the right end
@@ -257,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 3 done 2026-11-07. Continue with item 4 on 2026-11-08.)
+- (Items 1 to 4 done. Continue with item 5.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -285,6 +286,9 @@ http://8.138.15.71/
      C_ID19 has 3.2%, so they are not absent. The other "absent" features are
      only less common (single-C deletions 6.3% in C_ID19 vs 13.2%). InsDel19b's
      "small proportion of T deletions" is 1.4% vs 1.0%, essentially none.
+     DONE 2026-12-01: rewritten in the data repo with cosine similarities
+     (InsDel19b 0.998, InsDel19a 0.726). "Collapses to" is now "can be
+     mapped to" in all per-signature notes and in ms.qmd, as Steve asked.
   5. `InsDel1a.md` and `InsDel_D.md`: the cosine similarities are now 0.852
      (89-type) and 0.918 (476-type), not 0.91 and 0.95. The two files give
      different reasons. InsDel_D.md's reasons hold up (117 of 325 tumors with
@@ -539,7 +543,12 @@ http://8.138.15.71/
 
 ## Open: Mo (and Mini)
 
-(The topography items moved to "Open: Steve", II, on 2026-11-19.)
+- Mo: send the raw simulated VCFs from SigProfilerSimulator (all 6,975
+  tumors, default seed). The topography rerun cannot start until they
+  arrive (asked 2026-12-01). See "Get the original simulated VCFs from Mo
+  and rerun the topography analysis" under "Open: Steve", II.
+
+(The other topography items moved to "Open: Steve", II, on 2026-11-19.)
 
 ## Open: Xueming
 
