@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 7 done. Continue with item 8.)
+- (Items 1 to 8 done. Continue with item 9.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -320,6 +320,11 @@ http://8.138.15.71/
   8. `InsDel13.md` and `InsDel_C.md`: "insertion of isolated Ts in InsDel13
      but not InsDel_C" is not supported (476-type R0 3.6% vs 3.9%, R1 1.5%
      vs 0.4%. 89-type Ins(T):R(0,4) 7.6% vs 10.6%, more in InsDel_C).
+     DONE 2026-12-01: both rewritten in the data repo with the same text.
+     The 89-type differences are indels of 2 or more bases (30% vs 17%),
+     single-C deletions (10% vs 3%), and single-T deletions from tracts of 5
+     to 9 Ts (5% vs 15%). "or more" wording for tracts also fixed in
+     C_ID1.md, C_ID2.md, and C_ID5.md (R <= 9 cap).
 
   Overstated or incomplete:
   9. `InsDel_A_beta.md`: "high correlation" with SBS2 and SBS13 is Spearman
