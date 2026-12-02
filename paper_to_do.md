@@ -245,6 +245,12 @@ http://8.138.15.71/
 
 ### Other
 
+- Update the one-page vignette HTML on Zenodo
+  (`vignette/repertoire_of_indel_mutational_signatures.html` in the code
+  repo), because it shows the per-signature notes, which were rewritten on
+  2026-12-01 (findings 1 to 14). The vignette was re-rendered on 2026-12-01.
+  Steve does this himself.
+
 - Freeze panes in all the supplementary tables, so that the column
   headers, and the row headers where needed, stay visible (added
   2026-11-19). Do it in the build scripts in the code repo (for example
