@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 6 done. Continue with item 7.)
+- (Items 1 to 7 done. Continue with item 8.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -312,6 +312,11 @@ http://8.138.15.71/
   7. `InsDel_N_alpha.md` and `InsDel_N_beta.md`: alpha's deletion mode is 7
      T's (13.1%, then 6 T's 12.1%), not 5 (10.3%). Beta's insertion mode is
      8 (9.1%), not "~7" (7.8%).
+     DONE 2026-12-01: both rewritten in the data repo. The two differ
+     mainly in deletions (alpha spread over 5 to 7 Ts, beta rising to 9 Ts),
+     less in insertions. Tract lengths are capped at R <= 9, so the notes say
+     "9 Ts", not "9 or more". The same fix ("8 or 9 Ts", "5 to 9 Ts") was
+     made in InsDel1a.md, InsDel_D.md, and C_ID19.md.
   8. `InsDel13.md` and `InsDel_C.md`: "insertion of isolated Ts in InsDel13
      but not InsDel_C" is not supported (476-type R0 3.6% vs 3.9%, R1 1.5%
      vs 0.4%. 89-type Ins(T):R(0,4) 7.6% vs 10.6%, more in InsDel_C).
