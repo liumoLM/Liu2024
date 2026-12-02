@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 12 done. Continue with item 13.)
+- (Items 1 to 13 done. Continue with item 14.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -358,6 +358,12 @@ http://8.138.15.71/
       cannot tell CTCT from TTTT, and InsDel4's 2-base deletions are mostly at
       two-base repeat units, not T runs, which argues against "TTTT". The
       Reijns et al. 2022 citation needs a URL and DOI and was not checked.
+      DONE 2026-12-01: rewritten in the data repo. Checked against the full
+      Reijns paper (literature/reijns_2022_top1_tam.pdf): yeast, human cells
+      and mouse are right, but Reijns attribute the process to ID4, and the
+      deleted dinucleotides are mostly CT or GT (TNT motif). "TTTT for C_ID4"
+      dropped. Also filled the XXX cosines in the ms.qmd RNase H2 section
+      from new ms_num$insdel_F in ms_numbers.R (0.67, 0.73, 0.68).
   14. `InsDel15.md`: the InsDel15 signature is not exactly that tumor's
       current spectrum (largest per-type difference 1.1%, cosine 0.99998).
       InsDel16 is exact. Minor.

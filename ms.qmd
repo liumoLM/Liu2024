@@ -464,8 +464,8 @@ of InsDel_F (Figure S5). Like InsDel_F, these cell-line spectra have
 deletions present in InsDel4. Similarly, RNase H2 deficient mouse
 tumors have high proportions of the 2-base deletions characteristic of
 InsDel_F and lack the 3 and 4 base deletions present in InsDel4.
-Thus, ID_F/InsDel_F is clearly distinct from InsDel4 (cosine similairy XXX, XXX and XXXX in 
-the 83- 89- and 476-type classifications, respectively)
+Thus, ID_F/InsDel_F is clearly distinct from InsDel4 (cosine similarity `r ms_num$insdel_F$cos_vs_4_83`, `r ms_num$insdel_F$cos_vs_4_89`, and
+`r ms_num$insdel_F$cos_vs_4_476` in the 83-, 89-, and 476-type classifications, respectively)
 and it was extracted by both the HDP and NMF-based methods
 in all 3 indel classification schemes.
 All available
