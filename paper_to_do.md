@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 10 done. Continue with item 11.)
+- (Items 1 to 11 done. Continue with item 12.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -346,6 +346,8 @@ http://8.138.15.71/
       Our 476-type extraction collapsed to 89 types has 3.5% long poly-T T
       insertions (Koh InD9b 9.0%). ID9 does not lack indels longer than 1
       base: 6.1% of ID9 vs 21.5% of C_ID9.
+      DONE 2026-12-01: rewritten in the data repo. "Over splitting" now names
+      DEL:T:1:5+ and COSMIC ID2 (82% DEL:T:1:5+).
   12. `ID_M.md`: ">30%" is correct (39% in 89-type, 34% collapsed), but ID_M
       keeps 12.6%, so they were not fully excluded. "Isolated as C_ID2" not
       checked.
