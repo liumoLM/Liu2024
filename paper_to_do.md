@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 11 done. Continue with item 12.)
+- (Items 1 to 12 done. Continue with item 13.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -351,6 +351,8 @@ http://8.138.15.71/
   12. `ID_M.md`: ">30%" is correct (39% in 89-type, 34% collapsed), but ID_M
       keeps 12.6%, so they were not fully excluded. "Isolated as C_ID2" not
       checked.
+      DONE 2026-12-01: rewritten in the data repo. "Allocated to C_ID2" is
+      supported: mapped InsDel_M = 59% ID_M + 41% C_ID2 (NNLS, cosine 0.997).
   13. `InsDel_F.md`: "ID4/C_ID4" treats them as equivalent, but Table 1 has no
       COSMIC match for C_ID4 (cosine to ID4 0.874). The 476-type classes
       cannot tell CTCT from TTTT, and InsDel4's 2-base deletions are mostly at
