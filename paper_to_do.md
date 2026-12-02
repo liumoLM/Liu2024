@@ -258,7 +258,7 @@ http://8.138.15.71/
   S3, S5 and S7 lack C_ID15, C_ID16, InsDel15 and InsDel16, and the reason
   is not recorded. The "Example n" column of Table S1 (number of the
   example within its 476-type and 89-type pair) is not described.
-- (Items 1 to 8 done. Continue with item 9.)
+- (Items 1 to 9 done. Continue with item 10.)
   Review, one by one, the findings on the per-signature notes in the data
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
@@ -332,6 +332,9 @@ http://8.138.15.71/
      correlates more with C_ID1 (0.191) and InsDel1a (0.174). TCA→TA and
      TCT→TT together are 30% of the signature, which is a stretch for
      "primarily".
+     DONE 2026-12-01: rewritten in the data repo (single-C deletions 44%,
+     TCA and TCT 30%; correlations called weak but significant, with the
+     stronger SBS2 and SBS13 correlates named).
   10. `ID_K.md`: mentions only T insertions. ID_K also dropped long poly-T
       deletions, the larger share (collapsed InsDel_K DEL:T:1:5+ 27.5% vs
       1.6% in ID_K. INS:T:1:4 plus 1:5+ 22.8% vs 5.2%).
