@@ -60,8 +60,75 @@ http://8.138.15.71/
   the streamed route, r.05, r.06 and r.09, and the figure and table
   scripts (Figures 5, S3 and S4, Tables S12 to S14). This replaces the
   ICAMS annotation step that Mo asked Mini for. Steve emailed Mo asking
-  for the simulated VCFs (2026-12-01). Blocked until Mo sends them (see
-  "Open: Mo (and Mini)").
+  for the simulated VCFs (2026-12-01). Mo's VCFs were simulated from an
+  older catalog and cannot be used (see "Open: Mo (and Mini)").
+  Regenerating locally (started 2026-12-02), in
+  `~/indel_simulations_2026_12/`: SigProfilerSimulator 1.2.2 (pixi
+  environment), GRCh37, ID83, 10 runs per tumor, from the current
+  `liu_et_al_83_spectra.tsv`. Each class is oversampled by 1.3x, or by
+  1.5x to 4.5x in the long-repeat classes (`class_factors.tsv`), so that
+  after dropping R > 9 each class can be downsampled to the real count.
+  Seeds are deterministic (SHA-256 of the tumor ID, with patches in
+  `run_sim.py` that make the simulator reproducible). Runs at nice 19 and
+  ionice idle. From 2026-12-05 the remaining MSI-H tumors were run on a
+  second machine (steve-zenbook), with the same code and seeds (the VCFs
+  of tumors run on both machines were identical). Done (2026-12-07): all
+  6,975 tumors x 10 runs, no failures, in `vcfs/` on both machines (15 GB).
+  Annotated, clipped (R <= 9) and downsampled to the real counts with
+  `annotate_simulated_vcf.R` on steve-zenbook. Done (2026-12-08 11:28),
+  all 6,975 tumors, no errors, output in
+  `steve-zenbook:~/indel_simulations_2026_12/annotated/` (2.9 GB, per
+  tumor `<HMF ID>.annotated.txt.gz` and `.summary.tsv`). The script now
+  drops 79 artifact indels of SigProfilerSimulator: 73 within 1,000 bases
+  of the start of chromosome 17 (some at POS 0, which is not a valid VCF
+  position, and chromosome 17 is the only one in hs37d5 that does not
+  start with Ns) and 6 at the edge of an N gap, with N in REF or ALT.
+  Shortfall after downsampling (simulated indels kept vs 10 x real):
+  non-MSI-H 0.25% (62.02 million kept of 62.17 million), MSI-H 0.05%
+  (122.55 million of 122.61 million). 677 tumors are short by more than
+  1%, mostly small PCAWG tumors (SP79243 4 of 10, SP112985 83 of 320).
+  Topography rerun started (2026-12-08 13:58) on steve-zenbook, in
+  `~/topography_2026_12/` (`run.sh`, log `run.log`): the streamed counts
+  from the concatenated annotated files (187 million rows). Before
+  starting, `sim_router.awk` was changed to drop duplicate rows of one
+  indel (sample.simu, chr, position, REF, ALT) instead of every indel at
+  the same tumor, chr and position, which across the 10 runs dropped 5.9%
+  of the left-aligned indels of the largest MSI-H tumor. Done
+  (2026-12-08 15:00): streamed counts (24 min), `counts_to_matrices.R`,
+  r.05, r.06, r.09 and the Figure 5, S3, S4 and Table S12, S13 scripts,
+  all without errors, not yet committed. The real-indel tables are
+  unchanged. Table S12 (FDR < 0.05), new vs old: genic/intergenic 283 vs
+  275 (25 gained, 17 lost), replication strand 87 vs 79 (10 gained, 2
+  lost), transcription strand 59 vs 50 (17 gained, 8 lost), 2 direction
+  flips among those significant in both (Colorectal C_ID2 genic/intergenic,
+  OR 1.016 to 0.995, and Breast C_ID7 transcription strand, 0.979 to
+  1.032; both ORs within about 3% of 1, so neither is a meaningful effect).
+  All 52 newly significant results have ORs further from 1 than before, so
+  the gains come from a changed null, not from more power.
+  Decomposition (2026-12-08, on steve-zenbook,
+  `~/topography_2026_12/variants/`, `run_variants.sh` and `downstream.sh`,
+  Table S12 of each in `s12_noG.xlsx` and `s12_oldkey.xlsx`): the new
+  simulations with (1) the 1-bp G deletions in G runs removed again (noG,
+  6.0 million rows) and (2) the old dedup key (oldkey, drops 5.4 million
+  more simulated indels). Of the changes in significance between old and
+  new, noG reverts 4 of 42 genic/intergenic, 0 of 12 replication strand
+  and 8 of 25 transcription strand. oldkey reverts 0, 0 and 1, and leaves
+  the ORs unchanged (median change 0). noG moves Breast C_ID7
+  transcription strand from 1.032 to 1.003, about half way back. Neither
+  explains Colorectal C_ID2 (0.995 in all new versions). The rest is left
+  to the clipping of R > 9 in the simulated indels and the older catalog
+  of the old simulations (with undersampled MSI-H tumors). A test of the
+  clipping (annotating the new simulations without it, about a day) was
+  skipped (2026-12-09): it would only explain the difference from the old
+  results, and the clipped analysis is the correct one. Consider a minimum effect size (for example
+  |log2 OR| > 0.1) for calling asymmetries, since in large groups ORs
+  within a few percent of 1 reach significance. The zenbook copy of the
+  code repo (`~/github/Liu2026_code_and_data`, no `.git`) is scratch, and
+  its topography tables are those of oldkey. Still to do: review the figures,
+  copy them to the paper, and update the numbers and text in `ms.qmd`.
+  Still to do: commit `annotate_simulated_vcf.R`, and move `run_sim.py`,
+  `write_catalogs.R` and the driver scripts to the code
+  repo.
   Why the rerun is needed (traced 2026-12-01): about 4.6 million simulated
   G deletions are missing from the simulated topography data.
   SigProfilerSimulator writes 1-bp deletions in repeats at the right end
@@ -596,6 +663,48 @@ http://8.138.15.71/
   tumors, default seed). The topography rerun cannot start until they
   arrive (asked 2026-12-01). See "Get the original simulated VCFs from Mo
   and rerun the topography analysis" under "Open: Steve", II.
+  On 2026-12-01 Mo sent
+  `~/MEGA/important_mut_sig_data/simulated_vcfs_from_mo_2026_12_01/all.simulated.vcfs/`,
+  but these are the old annotated files (`<tumor>_<run>.annotated.txt.gz`,
+  69,750 = 6,975 tumors x 10 runs), not the raw VCFs. They hold
+  215,858,283 rows, the same as `all_simulated_with_annotation.txt`, and
+  the G deletions are already lost: in DEL:C:1:5+, 19,472 1-bp G deletions
+  vs 2,034,977 1-bp C deletions. So they cannot be used for the rerun.
+  Still needed: the raw SigProfilerSimulator VCFs (columns `#Chrom`, `Pos`,
+  `Sample`, `Ref`, `Alt`, ..., `Simulations`, `Genome`, `matGenClass`,
+  `Strand`), as in the example VCF Mo sent. Steve emailed Mo again asking
+  for them (2026-12-01), and the annotated files were deleted.
+  Received (2026-12-02): 69,750 raw VCFs (6,975 tumors x 10 runs, all
+  present), with the G deletions, mostly right-justified. But they were
+  simulated from an older catalog (May and June 2025): 21.75 million
+  indels per run vs 18.48 million in `liu_et_al_83_spectra.tsv`, the excess
+  in long repeats. Tried (2026-12-02): drop simulated indels with R > 9
+  and downsample each tumor, run and ID83 class to the real count
+  (`annotate_simulated_vcf.R` in the code repo). Stopped after 237 tumors
+  (partial output in
+  `~/MEGA/important_mut_sig_data/simulated_annotated_clipped_downsampled_2026_12_02/`):
+  after clipping, most classes fall a few percent short of the real
+  counts, and the PCAWG input was already effectively downsampled, so
+  PCAWG should not be downsampled again. On hold until Steve talks with
+  Mo. Steve will see whether new, oversampled simulations can be made
+  locally. 31 tumors have fewer simulated than real indels (for example
+  HMF002693A, 4,557 vs 34,084), 22 of them MSI-H (list in
+  `~/MEGA/important_mut_sig_data/simulated_vcfs_check_2026_12_02/undershoot_tumors.tsv`).
+  Two of the MSI-H tumors are far too low: CPCT02230086T (HMF002693A),
+  4,557 simulated vs 34,084 real (13%), and SP96133 (PCAWG), 45,920 vs
+  77,388 (59%). The other 20 MSI-H tumors are at 76% to 99% of the real
+  count, by Hartwig internal ID: DRUP01330020T 76%, DRUP01070080T 81%,
+  CPCT02380029T 84%, WIDE01010069T 84%, DRUP01010022T 85%,
+  CPCT02210016T 85%, DRUP01010122T 86%, DRUP01010051T 87%,
+  CPCT02130140T 88%, DRUP01010148T 90%, CPCT02070023TII 90%,
+  CPCT02010882T 91%, DRUP01050002T 91%, DRUP01070008T 91%,
+  CPCT02070023T 92%, CPCT02010654T 94%, DRUP01090003T 94%,
+  DRUP01340016T 94%, DRUP01070085T 98%, WIDE01010606T 99%.
+  Decided (2026-12-02): regenerate the simulations locally instead of
+  using Mo's VCFs (see "Open: Steve", II). Steve emailed Mo and Mini
+  about this (2026-12-02). Still to ask Mo: why the run numbers in his
+  files are 1, 3, 5, ..., 20, and whether he knows why the 31 tumors
+  above have too few simulated indels.
 
 (The other topography items moved to "Open: Steve", II, on 2026-11-19.)
 
