@@ -310,6 +310,71 @@ http://8.138.15.71/
      of 2026-10-30 exactly, every cell. Documented in that folder's
      README (2026-11-23), where the streamed route is now the one to run.
 
+### III. 476 to 83 correspondence: claims to correct and decisions to document
+
+From a check run on 2026-12-26 from the grant repo. Evidence and the scripts are
+in `~/github/indelgrant2027/notes/derisk-findings-item13.md`.
+
+**Scope (Steve, 2026-12-26): the paper is too far along to re-think the
+correspondence design.** Mo made deliberate decisions about suppressing T indels
+in long poly-T tracts in order to make the 476-to-83 correspondences work, and
+those decisions stand. Everything here is documentation and correcting specific
+statements, not redoing the mapping.
+
+**The finding.** `collapse_476_to_83` and the plain mapping through
+`ID476_ID89_mapping.txt` do not agree. Across the 44 signatures, normalized to
+proportion of signature: only 1 of 44 agrees to 1e-8; 19 of 44 differ by more than
+1 percentage point in at least one 83 class; `InsDel_J` differs by 22.5 pp with
+cosine 0.49 between routes, and `InsDel12` by 15.8 pp with cosine 0.38. Both
+cosines are far below our own 0.85 matching threshold. The cause is that the
+`indel83.class` column of the mapping file is lossy: against Supplementary Table
+S1, 43 of the 471 fine classes span 2 to 8 different 83 classes, carrying 7.51%
+of all indels, and five 83 classes cannot be produced by the plain mapping at all
+(`DEL:repeats:2:5+`, `DEL:repeats:3:5+`, `DEL:repeats:4:4`, `INS:repeats:5+:2`,
+`INS:repeats:5+:5+`).
+
+1. DONE 2026-12-26: corrected the parenthesis in the per-signature review item
+   under "Other" below, which said the two routes give the same numbers.
+2. State in the Methods which route produced the collapsed numbers, since the two
+   are not interchangeable. The paper's route is `vignette/collapse_476_to_83.R`,
+   bipartite matching against `unique_pairs.tsv`. The plain mapping is not used.
+3. Document Mo's poly-T suppression decision in the Methods. Zeroing the long
+   poly-T channels is what makes several correspondences work, for example
+   `InsDel_K` against `ID_K`, where it raises the cosine from 0.50 to 0.87 (item
+   10 of the per-signature review under "Other" below). A reader cannot reproduce
+   the
+   correspondences without it. Record which channels are zeroed, for which
+   comparisons, and why.
+4. Before anything else here: are `InsDel_J` and `InsDel12` covered by the poly-T
+   decision? Their worst-difference class is `DEL:repeats:2:5+`, deletions of a
+   2 bp repeat unit, not poly-T, so the suppression may not explain them and they
+   may be a separate issue.
+5. Recheck the quoted percentages in the per-signature notes for the 19
+   signatures differing by more than 1 pp, `InsDel_J` and `InsDel12` first. The
+   notes were reviewed one by one on 2026-12-01 on the understanding corrected
+   in item 1. Only the numbers need checking, not the conclusions.
+6. Check `ms.qmd` around line 422, where `InsDel_J` is described ("InsDel_J
+   consists almost entirely of ..."), for any statement resting on collapsed
+   numbers.
+7. Caveat on the check itself: it applied no poly-T suppression to either route.
+   If the notes quote suppressed numbers, the sizes above will shift, though the
+   conclusion that the two routes are not equivalent does not depend on that.
+   Confirm which numbers the notes quote before item 5.
+
+**Code hygiene in `Liu2026_code_and_data`:**
+
+8. Delete `do_not_use_t476_to_83()` from `vignette/collapse_476_to_89.R`. Nothing
+   calls it, and its name is the only thing stopping someone using it. It
+   hard-codes the five unreachable 83 classes as zero rows.
+9. Keep `t476_to_89()`. It is live, called from `vignette/vignette.qmd:328` and
+   from `review_per_sig_txt/1_collapse_signatures.R`, and only the two fine
+   classes that span two 89 classes affect it, 0.13% of indels. Add a comment
+   that its `match()` silently assigns each of those wholly to one 89 class.
+10. Annotate `unified_indels_data/README.md`: the `indel83.class` column of
+    `ID476_ID89_mapping.txt` is lossy and must not be used for collapsing 476 to
+    83. Supplementary Table S1 holds the real mapping, in semicolon-separated
+    lists that have to be split before counting.
+
 ### Other
 
 - Update the one-page vignette HTML on Zenodo
@@ -336,8 +401,9 @@ http://8.138.15.71/
   repo (`unified_indels_data/per_sig_txt/*.md`, shown on the vignette
   pages), checked on 2026-11-06 against the current signatures. Percentages
   are proportions of the signature. "Collapsed" means the 476-type signature
-  converted to 83 types by `collapse_476_to_83` (the plain mapping through
-  `ID476_ID89_mapping.txt` gives the same numbers). Scripts:
+  converted to 83 types by `collapse_476_to_83`. (CORRECTED 2026-12-26: this
+  used to say the plain mapping through `ID476_ID89_mapping.txt` gives the
+  same numbers. It does not. See section III below.) Scripts:
   `review_per_sig_txt/` (see its README). Clear errors:
   1. `C_ID1.md`: InsDel1d does not exist (only 1a to 1c). It says InsDel1b
      has "~8% T insertions in long poly-T, a feature C_ID1 lacks", but C_ID1
