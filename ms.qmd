@@ -1323,10 +1323,14 @@ regions.
 
 ## Analyses of replication timing across cancer types
 
-Replication timing data were obtained from
-(<https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1509-y>)
-The replication time signals were sorted in a descending order and
-subsequently divided into deciles. Somatic indels were counted within
+[Replication timing data were the consensus replication timing profile
+built by combining data from six human lymphoblastoid cell lines
+[@korenDifferentialRelationshipDNA2012], the same profile used by
+@tomkovaMutationalSignatureDistribution2018. The profile gives a
+replication timing value in 20 kb windows, in which a lower value
+means earlier replication. The values were sorted in ascending order
+and divided into deciles, so that decile 1 is the earliest replicating
+and decile 10 the latest.]{.green} Somatic indels were counted within
 the corresponding deciles based on their overlap with the replication
 domains in the examined deciles. [As in the strand asymmetry analyses,
 only indels with probability greater than 0.5 of being due to a given
