@@ -1092,11 +1092,35 @@ restricted to individual cancer types or to genomes with high tumor
 mutational burden, de novo signatures were extracted using two‑layer
 hierarchical Dirichlet process (HDP) mixture models. In all mSigHdp
 analyses, the following parameters were applied: seedNumber = 1234,
-burnin = 1000, burnin.multiplier = 20, post.n = 200, post.space = 100,
-num.child.process = 20, gamma.alpha = 1, and gamma.beta = 50. For
+K.guess = 40, burnin = 1000, burnin.multiplier = 20, post.n = 200,
+post.space = 100, num.child.process = 20, gamma.alpha = 1, and
+gamma.beta = 100. Clusters of mutations found in at least a proportion
+high.confidence.prop of the posterior samples were reported as
+signatures, with high.confidence.prop = 0.1 for the 476-type spectra
+and 0.5 for the 83-type and 89-type spectra. For
 analyses including all samples or genomes with high tumor mutational
 burden, an additional downsampling step was applied
-(downsample_threshold = 3000) to reduce computational time.
+(downsample_threshold = 5000) to reduce computational time. Analyses of
+individual cancer types were not downsampled, and they included the
+genomes with high tumor mutational burden of that cancer type.
+
+[Note (2026-12-30): K.guess, gamma.beta, high.confidence.prop and
+downsample_threshold are from Mo's email of 2026-12-30, which gives the
+settings of the combined breast run and of extraction in individual
+cancer types in general. Until then this paragraph had gamma.beta = 50
+and downsample_threshold = 3000, and it did not give K.guess or
+high.confidence.prop. Check: reruns of the 954 breast genomes (476-type,
+mSigHdp 2.1.3.1, 5 seeds) matched 18 to 20 of the 20 signatures of Mo's
+combined breast run with the emailed values, and about 10 of 20 with
+gamma.beta = 50, K.guess = 10 and high.confidence.prop = 0.5. Still to
+confirm with Mo: (1) that gamma.beta = 100 and these high.confidence.prop
+values also hold for the all-sample and high-TMB runs, which the email
+does not say. (2) downsample_threshold, which no rerun has tested.
+`Extraction_and_assignment_code/mSigHdp.R` in the code repo had 3000,
+K.guess = 10 and gamma.beta = 50, and it was corrected to the emailed
+values on 2026-12-30 (commit 1f2296b). (3) The email says downsampling was for
+all tumors and for "hypermutators (i.e., MSI tumors)", while this
+paragraph says genomes with high tumor mutational burden.]{.blue}
 
 In parallel, de novo mutational signatures were extracted using the
 Non-negative matrix factorization based approach (NMF),
